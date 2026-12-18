@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎮 AI Thông Minh – Học Tập Có Trách Nhiệm</title>
+  <style>
+    :root {
+      /* Bảng màu gam nóng rực rỡ & hiện đại */
+      --red-deep: #b5172d;
+      --red-bright: #e63946;
+      --coral: #ff4d6d;
+      --magenta-warm: #c9184a;
+      --orange-fire: #ff5400;
+      --orange-warm: #ff7b00;
+      --amber: #ffaa00;
+      --yellow-sun: #ffd166;
+      --peach-light: #fff3e6;
+      --cream-warm: #fffaf5;
+      --card-bg: rgba(255, 250, 245, 0.96);
+      --text-dark: #3b130a;
+      --text-muted: #7a3e2e;
+      --border-warm: #ffd0b0;
+      --correct-bg: #ecfdf3;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+      --wrong-bg: #fff0f2;
+      --wrong-border: #e11d48;
+      --wrong-text: #881337;
+      --shadow-warm: 0 18px 45px rgba(181, 23, 45, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      min-height: 100vh;
+      color: var(--text-dark);
+      background: linear-gradient(135deg, #c9184a 0%, #ff4d6d 22%, #ff5400 52%, #ff9e00 80%, #ffd166 100%);
+      background-size: 200% 200%;
+      animation: warmGradient 14s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @keyframes warmGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Họa tiết trang trí nền công nghệ & học tập */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-float {
+      position: absolute;
+      font-size: 2.2rem;
+      opacity: 0.16;
+      animation: floatIcon 7s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .bg-float:nth-child(1) { top: 8%; left: 6%; animation-delay: 0s; }
+    .bg-float:nth-child(2) { top: 15%; right: 8%; animation-delay: 1.5s; }
+    .bg-float:nth-child(3) { bottom: 14%; left: 8%; animation-delay: 3s; }
+    .bg-float:nth-child(4) { bottom: 10%; right: 7%; animation-delay: 2s; }
+    .bg-float:nth-child(5) { top: 50%; left: 3%; animation-delay: 4s; }
+    .bg-float:nth-child(6) { top: 45%; right: 3%; animation-delay: 2.5s; }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(8deg); }
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 780px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Thanh điều khiển âm thanh phía trên */
+    .top-utility {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .sound-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .sound-btn:hover {
+      background: rgba(255, 255, 255, 0.36);
+      transform: translateY(-1px);
+    }
+
+    /* Thẻ màn hình chính */
+    .card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      border: 3px solid rgba(255, 214, 153, 0.85);
+      box-shadow: var(--shadow-warm);
+      padding: 28px;
+      overflow: hidden;
+      animation: cardPop 0.35s ease;
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== MÀN HÌNH BẮT ĐẦU ===== */
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 84, 0, 0.25);
+    }
+
+    .tech-badge.b1 { background: linear-gradient(135deg, #e63946, #ff5400); }
+    .tech-badge.b2 { background: linear-gradient(135deg, #ff7b00, #ffaa00); color: #3b130a; }
+    .tech-badge.b3 { background: linear-gradient(135deg, #c9184a, #ff4d6d); }
+
+    .start-title {
+      text-align: center;
+      font-size: clamp(1.65rem, 4vw, 2.3rem);
+      font-weight: 900;
+      line-height: 1.25;
+      background: linear-gradient(135deg, #b5172d, #ff5400, #d97706);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .start-desc {
+      text-align: center;
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      max-width: 560px;
+      margin: 0 auto 24px;
+      line-height: 1.5;
+    }
+
+    .guide-box {
+      background: linear-gradient(145deg, #fff3e6, #ffe5d9);
+      border: 2px solid #ffb88c;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .guide-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--red-deep);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .guide-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    .guide-icon {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ff5400, #ff9e00);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* Cảnh báo vui về Thầy Giáo Ba */
+    .meme-teaser {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff0e0;
+      border: 2px dashed #ff5400;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+    }
+
+    .meme-teaser-svg {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    .meme-teaser p {
+      font-size: 0.92rem;
+      color: var(--red-deep);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    /* Nút bấm gam nóng */
+    .btn {
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 1.12rem;
+      color: #fff;
+      background: linear-gradient(135deg, #e63946 0%, #ff5400 55%, #ff8800 100%);
+      box-shadow: 0 10px 24px rgba(255, 84, 0, 0.34);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(230, 57, 70, 0.42);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      background: linear-gradient(135deg, #e0bfb2, #d4a89a);
+      color: #826258;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .btn-next {
+      width: 100%;
+      padding: 15px 24px;
+      font-size: 1.06rem;
+      color: #3b130a;
+      background: linear-gradient(135deg, #ffd166 0%, #ffaa00 55%, #ff7b00 100%);
+      box-shadow: 0 10px 22px rgba(255, 170, 0, 0.35);
+    }
+
+    .btn-next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(255, 123, 0, 0.42);
+    }
+
+    /* ===== MÀN HÌNH CHƠI ===== */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .question-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ffe5d9, #ffd1b3);
+      color: var(--red-deep);
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      border: 1.5px solid #ffb38a;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ff5400, #ff9e00);
+      color: #fff;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      box-shadow: 0 4px 12px rgba(255, 84, 0, 0.25);
+    }
+
+    .progress-wrap {
+      margin-bottom: 22px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #ffe0cc;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #ffc299;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e63946, #ff5400, #ffaa00, #ffd166);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-box {
+      background: linear-gradient(145deg, #fff6ed, #ffebd9);
+      border: 2px solid #ffc7a3;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .question-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #ff5400;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.45;
+    }
+
+    /* Danh sách 4 đáp án */
+    .options-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2.5px solid #ffd5ba;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #ff6b00;
+      background: #fff6ee;
+      transform: translateX(3px);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #ffe8d6;
+      color: var(--red-deep);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.98rem;
+      transition: all 0.18s ease;
+    }
+
+    .option-label {
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .option-status {
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .option-btn.selected {
+      border-color: #ff5400;
+      background: linear-gradient(135deg, #fff0e3, #ffe1cc);
+      box-shadow: 0 6px 16px rgba(255, 84, 0, 0.16);
+    }
+
+    .option-btn.selected .option-letter {
+      background: linear-gradient(135deg, #e63946, #ff6b00);
+      color: #fff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct-answer {
+      border-color: var(--correct-border);
+      background: var(--correct-bg);
+      color: var(--correct-text);
+    }
+
+    .option-btn.correct-answer .option-letter {
+      background: var(--correct-border);
+      color: #fff;
+    }
+
+    .option-btn.wrong-answer {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+    }
+
+    .option-btn.wrong-answer .option-letter {
+      background: var(--wrong-border);
+      color: #fff;
+    }
+
+    /* Hộp phản hồi & giải thích */
+    .feedback-box {
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+      animation: popFeedback 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes popFeedback {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .feedback-box.correct {
+      background: linear-gradient(145deg, #fff7db, #ecfdf3);
+      border: 2.5px solid #16a34a;
+    }
+
+    .feedback-box.wrong {
+      background: linear-gradient(145deg, #ffe5ec, #fff0e5);
+      border: 2.5px solid #e11d48;
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .feedback-box.correct .feedback-header { color: #15803d; }
+    .feedback-box.wrong .feedback-header { color: #be123c; }
+
+    .feedback-detail {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--text-dark);
+    }
+
+    .feedback-detail strong {
+      color: var(--red-deep);
+    }
+
+    /* Meme Thầy Giáo Ba cười khi trả lời sai */
+    .meme-thay-ba-card {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #ff4d6d, #ff7b00, #ffaa00);
+      border-radius: 18px;
+      padding: 3px;
+      box-shadow: 0 10px 24px rgba(201, 24, 74, 0.28);
+      animation: memeShake 0.6s ease;
+    }
+
+    @keyframes memeShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px) rotate(-1deg); }
+      40% { transform: translateX(6px) rotate(1deg); }
+      60% { transform: translateX(-4px) rotate(-0.5deg); }
+      80% { transform: translateX(4px) rotate(0.5deg); }
+    }
+
+    .meme-thay-ba-inner {
+      background: #fff8f0;
+      border-radius: 15px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .meme-avatar-wrap {
+      flex-shrink: 0;
+      width: 96px;
+      height: 96px;
+      position: relative;
+      animation: laughBounce 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes laughBounce {
+      from { transform: translateY(0) rotate(-3deg) scale(1); }
+      to { transform: translateY(-5px) rotate(3deg) scale(1.04); }
+    }
+
+    .meme-caption-wrap {
+      flex: 1;
+    }
+
+    .meme-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #c9184a, #ff5400);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .meme-quote {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #9e0b2e;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .meme-sub {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #c2410c;
+    }
+
+    .action-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hint-need-select {
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--red-bright);
+      min-height: 20px;
+    }
+
+    /* ===== MÀN HÌNH KẾT QUẢ ===== */
+    .result-hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .result-rank-badge {
+      display: inline-block;
+      padding: 10px 26px;
+      border-radius: 999px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin: 12px 0;
+      box-shadow: 0 8px 20px rgba(255, 84, 0, 0.25);
+    }
+
+    .rank-good {
+      background: linear-gradient(135deg, #ff7b00, #ffd166);
+      color: #3b130a;
+      border: 2px solid #ff5400;
+    }
+
+    .rank-pass {
+      background: linear-gradient(135deg, #ff5400, #ff9e00);
+      color: #fff;
+    }
+
+    .rank-review {
+      background: linear-gradient(135deg, #c9184a, #ff4d6d);
+      color: #fff;
+    }
+
+    .result-score-big {
+      font-size: clamp(2.4rem, 6vw, 3.2rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #b5172d, #ff5400, #e67e00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: #fff4ea;
+      border: 2px solid #ffd0b0;
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-correct .stat-value { color: #16a34a; }
+    .stat-wrong .stat-value { color: #e11d48; }
+    .stat-total .stat-value { color: #ff5400; }
+
+    .result-meme-box {
+      margin-bottom: 22px;
+    }
+
+    .result-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 0.98rem;
+      background: #ffe8d6;
+      color: var(--red-deep);
+      border: 2px solid #ffb88c;
+    }
+
+    .btn-secondary:hover {
+      background: #ffd9bf;
+    }
+
+    /* Responsive cho điện thoại */
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      .card {
+        padding: 18px 16px;
+        border-radius: 20px;
+      }
+
+      .meme-thay-ba-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .result-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .top-utility {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .brand-pill, .sound-btn {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Biểu tượng AI, công nghệ, học tập trang trí nền -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bg-float">🤖</span>
+    <span class="bg-float">🎓</span>
+    <span class="bg-float">💻</span>
+    <span class="bg-float">🚀</span>
+    <span class="bg-float">⚡</span>
+    <span class="bg-float">📚</span>
+  </div>
+
+  <main class="app-shell">
+    <div class="top-utility">
+      <div class="brand-pill">
+        <span>🤖</span>
+        <span>AI &amp; Học Tập Có Trách Nhiệm</span>
+        <span>🎓</span>
+      </div>
+      <button type="button" id="soundToggleBtn" class="sound-btn" aria-label="Bật hoặc tắt âm thanh">
+        🔊 Âm thanh: BẬT
+      </button>
+    </div>
+
+    <!-- ================= MÀN HÌNH BẮT ĐẦU ================= -->
+    <section id="startScreen" class="card">
+      <div class="hero-badges">
+        <span class="tech-badge b1">🤖 Trí tuệ nhân tạo</span>
+        <span class="tech-badge b2">💻 Công nghệ số</span>
+        <span class="tech-badge b3">🎓 Học tập liêm chính</span>
+      </div>
+
+      <h1 class="start-title">🎮 AI THÔNG MINH – HỌC TẬP CÓ TRÁCH NHIỆM</h1>
+      <p class="start-desc">
+        Thử thách kiến thức về trí tuệ nhân tạo và học tập có trách nhiệm.
+      </p>
+
+      <div class="guide-box">
+        <h2 class="guide-title">📖 Hướng dẫn chơi</h2>
+        <ul class="guide-list">
+          <li>
+            <span class="guide-icon">1</span>
+            <span>Trả lời lần lượt <strong>10 câu hỏi</strong> trắc nghiệm (mỗi câu có 4 đáp án A, B, C, D).</span>
+          </li>
+          <li>
+            <span class="guide-icon">2</span>
+            <span>Chọn <strong>1 đáp án</strong> duy nhất rồi nhấn nút <strong>XÁC NHẬN</strong> (không chọn sẽ chưa thể xác nhận).</span>
+          </li>
+          <li>
+            <span class="guide-icon">3</span>
+            <span>Trả lời đúng được <strong>+1 điểm</strong>, sai được <strong>0 điểm</strong> và xem giải thích chi tiết.</span>
+          </li>
+          <li>
+            <span class="guide-icon">4</span>
+            <span>Sau khi xác nhận, lựa chọn sẽ được khóa để đảm bảo công bằng, sau đó nhấn <strong>TIẾP THEO</strong>.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="meme-teaser">
+        <div id="teaserMemeSvg" class="meme-teaser-svg" aria-hidden="true"></div>
+        <p>
+          ⚠️ Cảnh báo nhẹ: Trả lời sai là <strong>Thầy Giáo Ba</strong> sẽ xuất hiện cười "tới công chuyện" ngay đó nha! Tự tin lên nào! 🔥
+        </p>
+      </div>
+
+      <button type="button" id="startBtn" class="btn btn-primary">
+        🚀 BẮT ĐẦU
+      </button>
+    </section>
+
+    <!-- ================= MÀN HÌNH CHƠI ================= -->
+    <section id="playScreen" class="card hidden">
+      <div class="quiz-header">
+        <div class="question-counter" id="questionCounter">
+          <span>📌</span>
+          <span>Câu 1 / 10</span>
+        </div>
+        <div class="score-pill" id="liveScore">
+          <span>🔥</span>
+          <span>Điểm: 0</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Tiến độ hoàn thành</span>
+          <span id="progressPercentText">0% (0/10 câu)</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="question-tag">🤖 Thử thách AI &amp; Học tập</div>
+        <h2 class="question-text" id="questionText">Nội dung câu hỏi</h2>
+      </div>
+
+      <div class="options-list" id="optionsList" role="radiogroup" aria-label="Các đáp án lựa chọn">
+        <!-- 4 đáp án A, B, C, D được render bằng JS -->
+      </div>
+
+      <div id="feedbackBox" class="feedback-box hidden" aria-live="polite">
+        <div class="feedback-header" id="feedbackHeader"></div>
+        <div class="feedback-detail" id="feedbackDetail"></div>
+        <div id="memeContainer"></div>
+      </div>
+
+      <div class="action-row">
+        <div class="hint-need-select" id="selectHint"></div>
+        <button type="button" id="confirmBtn" class="btn btn-primary" disabled>
+          ✅ XÁC NHẬN
+        </button>
+        <button type="button" id="nextBtn" class="btn btn-next hidden">
+          👉 TIẾP THEO
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= MÀN HÌNH KẾT QUẢ ================= -->
+    <section id="resultScreen" class="card hidden">
+      <div class="result-hero">
+        <div class="hero-badges">
+          <span class="tech-badge b1">🏆 Tổng kết thử thách</span>
+        </div>
+        <h2 class="start-title" style="margin-bottom: 6px;">KẾT QUẢ CỦA BẠN</h2>
+        <div class="result-score-big" id="finalScoreBig">0 / 10</div>
+        <div>
+          <span class="result-rank-badge" id="resultRankBadge">ĐẠT</span>
+        </div>
+        <p class="start-desc" id="resultRankDesc" style="margin-bottom: 0;"></p>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat-card stat-correct">
+          <div class="stat-value" id="statCorrect">0</div>
+          <div class="stat-label">✅ Số câu đúng</div>
+        </div>
+        <div class="stat-card stat-wrong">
+          <div class="stat-value" id="statWrong">0</div>
+          <div class="stat-label">❌ Số câu sai</div>
+        </div>
+        <div class="stat-card stat-total">
+          <div class="stat-value" id="statTotal">0/10</div>
+          <div class="stat-label">🔥 Tổng điểm</div>
+        </div>
+      </div>
+
+      <div id="resultMemeBox" class="result-meme-box"></div>
+
+      <div class="result-actions">
+        <button type="button" id="restartBtn" class="btn btn-primary">
+          🔄 CHƠI LẠI
+        </button>
+        <button type="button" id="backHomeBtn" class="btn btn-secondary">
+          🏠 Về màn hình bắt đầu
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ================== DỮ LIỆU 10 CÂU HỎI CHUẨN ==================
+    const QUESTIONS = [
+      {
+        question: "Câu 1: Vai trò đúng đắn nhất của AI trong học tập?",
+        options: [
+          "Thay thế hoàn toàn tư duy.",
+          "Hỗ trợ bắt đầu chủ đề, luyện tập và gợi ý ý tưởng, không thay thế tư duy.",
+          "Luôn chính xác tuyệt đối.",
+          "Tự động hoàn thành bài tập."
+        ],
+        correct: 1, // B
+        explanation: "AI là công cụ hỗ trợ chứ không thay thế tư duy người học."
+      },
+      {
+        question: "Câu 2: Hiện tượng ảo giác AI là gì?",
+        options: [
+          "AI ngắt kết nối.",
+          "AI tạo thông tin nghe thuyết phục nhưng sai hoặc thiếu căn cứ.",
+          "AI phản hồi chậm.",
+          "AI chỉ trả lời từ khóa."
+        ],
+        correct: 1, // B
+        explanation: "AI có thể tạo thông tin sai hoặc thiếu ngữ cảnh."
+      },
+      {
+        question: "Câu 3: Điều nào KHÔNG nên áp dụng khi viết prompt?",
+        options: [
+          "Nêu mục tiêu và bối cảnh.",
+          "Cung cấp dữ liệu nguồn và định dạng.",
+          "Đưa ra yêu cầu mâu thuẫn.",
+          "Yêu cầu giữ đúng ý chính."
+        ],
+        correct: 2, // C
+        explanation: "Prompt cần rõ ràng và tránh yêu cầu mâu thuẫn."
+      },
+      {
+        question: "Câu 4: Kiểm thử game cần tập trung vào điều gì?",
+        options: [
+          "Chỉ kiểm tra màu sắc.",
+          "Kiểm tra chọn đáp án, cập nhật điểm, chuyển câu và kết quả.",
+          "Bỏ qua kiểm thử.",
+          "Chỉ kiểm thử sau khi phát hành."
+        ],
+        correct: 1, // B
+        explanation: "Cần kiểm thử chức năng thực tế của sản phẩm số."
+      },
+      {
+        question: "Câu 5: Quy trình chuẩn khi sử dụng AI?",
+        options: [
+          "Viết prompt rồi nộp ngay.",
+          "Chọn AI rồi sao chép kết quả.",
+          "Xác định mục tiêu, chọn nguồn, viết prompt, đọc lại, kiểm chứng và chỉnh sửa.",
+          "Tải dữ liệu cá nhân lên AI."
+        ],
+        correct: 2, // C
+        explanation: "Người học phải kiểm tra và hoàn thiện kết quả."
+      },
+      {
+        question: "Câu 6: Nam muốn tải bảng điểm có họ tên, mã sinh viên và số điện thoại lên AI. Nam nên làm gì?",
+        options: [
+          "Tải trực tiếp.",
+          "Loại bỏ thông tin nhận dạng hoặc sử dụng dữ liệu giả lập.",
+          "Chỉ đổi tên file.",
+          "Chụp ảnh bảng điểm gửi AI."
+        ],
+        correct: 1, // B
+        explanation: "Cần bảo vệ dữ liệu cá nhân."
+      },
+      {
+        question: "Câu 7: An nhập prompt \"Tạo bài ôn tập cho tôi\" nhưng kết quả chung chung. An nên làm gì?",
+        options: [
+          "Gửi lại prompt cũ.",
+          "Bổ sung môn học, phạm vi kiến thức, dạng câu hỏi và đối tượng học.",
+          "Đổi công cụ nhưng giữ nguyên prompt.",
+          "Yêu cầu bài dài hơn."
+        ],
+        correct: 1, // B
+        explanation: "Prompt cần cụ thể về bối cảnh và yêu cầu."
+      },
+      {
+        question: "Câu 8: AI gợi ý một tài liệu tham khảo nhưng không tìm thấy khi tra cứu. Sinh viên nên làm gì?",
+        options: [
+          "Đưa vào tài liệu tham khảo.",
+          "Xác minh nguồn, không sử dụng nếu không kiểm chứng được.",
+          "Tạo đường dẫn giả.",
+          "Thay tên tác giả."
+        ],
+        correct: 1, // B
+        explanation: "Không sử dụng tài liệu chỉ vì AI đã liệt kê."
+      },
+      {
+        question: "Câu 9: Sinh viên được phép dùng AI nhưng nộp nguyên văn kết quả mà không đọc lại. Điều này vi phạm điều gì?",
+        options: [
+          "Quy định thời gian.",
+          "Trách nhiệm và nguyên tắc liêm chính học thuật.",
+          "Bảo mật công nghệ.",
+          "Quy định thiết bị."
+        ],
+        correct: 1, // B
+        explanation: "Người học phải hiểu, kiểm tra và chịu trách nhiệm về sản phẩm."
+      },
+      {
+        question: "Câu 10: AI cung cấp số liệu thống kê nhưng không có nguồn. Sinh viên nên làm gì?",
+        options: [
+          "Sử dụng ngay.",
+          "Đối chiếu nguồn tin cậy, không sử dụng nếu chưa xác minh được.",
+          "Tự tạo nguồn.",
+          "Yêu cầu AI cam kết."
+        ],
+        correct: 1, // B
+        explanation: "Số liệu quan trọng phải được kiểm chứng."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Bộ sưu tập meme Thầy Giáo Ba cười (SVG vector sắc nét, không lo lỗi link ảnh)
+    const THAY_BA_MEMES = [
+      {
+        quote: "HAHAHA! Sai bét rồi học trò ơi! Cười xỉu luôn á!",
+        sub: "Thầy Giáo Ba bật chế độ cười ra nước mắt 😂",
+        variant: "tears"
+      },
+      {
+        quote: "Ối dồi ôi! Tới công chuyện luôn rồi em ơi! Hahaha!",
+        sub: "Thầy Ba đeo kính râm cười không nhặt được mồm 😎",
+        variant: "sunglasses"
+      },
+      {
+        quote: "Quá non và xanh! Chết cười mất thôi, đọc kỹ lại nha!",
+        sub: "Thầy Ba vỗ bàn cười nghiêng ngả 🤣",
+        variant: "roar"
+      },
+      {
+        quote: "Cái gì vậy trời?! Thầy Ba cười nhẹ một cái rồi đi ngủ nha!",
+        sub: "Meme Thầy Giáo Ba chỉ tay cười khờ khạo 😆",
+        variant: "point"
+      }
+    ];
+
+    function buildThayBaSvg(variant = "tears") {
+      const glasses = variant === "sunglasses"
+        ? `
+          <rect x="26" y="42" width="22" height="12" rx="4" fill="#1a1a1a" stroke="#ffaa00" stroke-width="2"/>
+          <rect x="52" y="42" width="22" height="12" rx="4" fill="#1a1a1a" stroke="#ffaa00" stroke-width="2"/>
+          <line x1="48" y1="47" x2="52" y2="47" stroke="#ffaa00" stroke-width="2.5"/>
+          <line x1="30" y1="45" x2="36" y2="51" stroke="#fff" stroke-width="1.5" opacity="0.7"/>
+          <line x1="56" y1="45" x2="62" y2="51" stroke="#fff" stroke-width="1.5" opacity="0.7"/>
+        `
+        : `
+          <rect x="27" y="42" width="20" height="12" rx="4" fill="#fff7ed" stroke="#2d1108" stroke-width="2.2"/>
+          <rect x="53" y="42" width="20" height="12" rx="4" fill="#fff7ed" stroke="#2d1108" stroke-width="2.2"/>
+          <line x1="47" y1="47" x2="53" y2="47" stroke="#2d1108" stroke-width="2.2"/>
+          <path d="M31 49 Q37 43 43 49" fill="none" stroke="#2d1108" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M57 49 Q63 43 69 49" fill="none" stroke="#2d1108" stroke-width="2.4" stroke-linecap="round"/>
+        `;
+
+      const tears = (variant === "tears" || variant === "roar")
+        ? `
+          <ellipse cx="22" cy="57" rx="5" ry="3" fill="#38bdf8" transform="rotate(-25 22 57)"/>
+          <ellipse cx="78" cy="57" rx="5" ry="3" fill="#38bdf8" transform="rotate(25 78 57)"/>
+        `
+        : "";
+
+      const hand = variant === "point"
+        ? `
+          <circle cx="85" cy="76" r="8" fill="#ffc9a3" stroke="#2d1108" stroke-width="2"/>
+          <rect x="74" y="72" width="12" height="5" rx="2.5" fill="#ffc9a3" stroke="#2d1108" stroke-width="1.8"/>
+        `
+        : "";
+
+      return `
+        <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgMemeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffd166"/>
+              <stop offset="100%" stop-color="#ff5400"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="47" fill="url(#bgMemeGrad)" stroke="#c9184a" stroke-width="3.5"/>
+          <!-- Tai nghe gaming streamer -->
+          <path d="M18 52 C18 22, 82 22, 82 52" fill="none" stroke="#b5172d" stroke-width="6" stroke-linecap="round"/>
+          <rect x="12" y="42" width="10" height="22" rx="5" fill="#e63946" stroke="#2d1108" stroke-width="2"/>
+          <rect x="78" y="42" width="10" height="22" rx="5" fill="#e63946" stroke="#2d1108" stroke-width="2"/>
+          <!-- Đầu & khuôn mặt -->
+          <circle cx="50" cy="53" r="28" fill="#ffd2b3" stroke="#2d1108" stroke-width="2.5"/>
+          <!-- Tóc -->
+          <path d="M23 44 C26 24, 74 22, 77 44 C68 35, 34 35, 23 44 Z" fill="#2d1108"/>
+          <!-- Kính & mắt cười híp -->
+          ${glasses}
+          <!-- Má hồng -->
+          <ellipse cx="30" cy="59" rx="5" ry="3" fill="#ff758f" opacity="0.7"/>
+          <ellipse cx="70" cy="59" rx="5" ry="3" fill="#ff758f" opacity="0.7"/>
+          <!-- Nước mắt cười -->
+          ${tears}
+          <!-- Miệng cười ha hả cực lớn -->
+          <path d="M33 63 Q50 61 67 63 C66 78, 34 78, 33 63 Z" fill="#9e0b2e" stroke="#2d1108" stroke-width="2.2"/>
+          <path d="M36 64 Q50 66 64 64 L62 67 Q50 68 38 67 Z" fill="#ffffff"/>
+          <ellipse cx="50" cy="73" rx="8" ry="3.5" fill="#ff4d6d"/>
+          <!-- Micro tai nghe -->
+          <path d="M18 60 Q28 73 40 73" fill="none" stroke="#2d1108" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="40" cy="73" r="3" fill="#ff5400" stroke="#2d1108" stroke-width="1.5"/>
+          ${hand}
+          <!-- Chữ HAHA -->
+          <text x="8" y="22" font-size="11" font-weight="900" fill="#b5172d" transform="rotate(-14 8 22)">HA</text>
+          <text x="72" y="22" font-size="11" font-weight="900" fill="#b5172d" transform="rotate(14 72 22)">HA!</text>
+        </svg>
+      `;
+    }
+
+    function buildHappyResultSvg(isGood) {
+      const text = isGood ? "ĐỈNH!" : "DUYỆT!";
+      return `
+        <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="47" fill="#ffd166" stroke="#ff5400" stroke-width="3.5"/>
+          <path d="M18 52 C18 22, 82 22, 82 52" fill="none" stroke="#ff5400" stroke-width="6" stroke-linecap="round"/>
+          <rect x="12" y="42" width="10" height="22" rx="5" fill="#ff7b00" stroke="#2d1108" stroke-width="2"/>
+          <rect x="78" y="42" width="10" height="22" rx="5" fill="#ff7b00" stroke="#2d1108" stroke-width="2"/>
+          <circle cx="50" cy="53" r="28" fill="#ffd2b3" stroke="#2d1108" stroke-width="2.5"/>
+          <path d="M23 44 C26 24, 74 22, 77 44 C68 35, 34 35, 23 44 Z" fill="#2d1108"/>
+          <rect x="26" y="42" width="22" height="12" rx="4" fill="#1a1a1a" stroke="#ffaa00" stroke-width="2"/>
+          <rect x="52" y="42" width="22" height="12" rx="4" fill="#1a1a1a" stroke="#ffaa00" stroke-width="2"/>
+          <line x1="48" y1="47" x2="52" y2="47" stroke="#ffaa00" stroke-width="2.5"/>
+          <path d="M35 64 Q50 76 65 64" fill="none" stroke="#2d1108" stroke-width="3" stroke-linecap="round"/>
+          <text x="50" y="20" text-anchor="middle" font-size="11" font-weight="900" fill="#c9184a">${text}</text>
+        </svg>
+      `;
+    }
+
+    // ================== ÂM THANH WEB AUDIO API (KHÔNG CẦN FILE NGOÀI) ==================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = "sine", startOffset = 0, volume = 0.12) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playSelectSound() {
+      playTone(520, 0.08, "triangle", 0, 0.08);
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0.12, "triangle", 0, 0.12);
+      playTone(659.25, 0.12, "triangle", 0.09, 0.12);
+      playTone(783.99, 0.22, "triangle", 0.18, 0.14);
+    }
+
+    function playWrongMemeSound() {
+      // Âm thanh hài hước kiểu "haha - toang rồi"
+      playTone(420, 0.11, "sawtooth", 0, 0.08);
+      playTone(350, 0.11, "sawtooth", 0.11, 0.08);
+      playTone(410, 0.11, "sawtooth", 0.22, 0.08);
+      playTone(260, 0.28, "sawtooth", 0.33, 0.09);
+    }
+
+    // ================== TRẠNG THÁI GAME ==================
+    const gameState = {
+      currentIndex: 0,
+      score: 0,
+      answeredCount: 0,
+      selectedOption: null,
+      isAnswered: false
+    };
+
+    // ================== THAM CHIẾU DOM ==================
+    const startScreen = document.getElementById("startScreen");
+    const playScreen = document.getElementById("playScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const teaserMemeSvg = document.getElementById("teaserMemeSvg");
+    const startBtn = document.getElementById("startBtn");
+
+    const questionCounter = document.getElementById("questionCounter");
+    const liveScore = document.getElementById("liveScore");
+    const progressPercentText = document.getElementById("progressPercentText");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackHeader = document.getElementById("feedbackHeader");
+    const feedbackDetail = document.getElementById("feedbackDetail");
+    const memeContainer = document.getElementById("memeContainer");
+
+    const selectHint = document.getElementById("selectHint");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const finalScoreBig = document.getElementById("finalScoreBig");
+    const resultRankBadge = document.getElementById("resultRankBadge");
+    const resultRankDesc = document.getElementById("resultRankDesc");
+    const statCorrect = document.getElementById("statCorrect");
+    const statWrong = document.getElementById("statWrong");
+    const statTotal = document.getElementById("statTotal");
+    const resultMemeBox = document.getElementById("resultMemeBox");
+    const restartBtn = document.getElementById("restartBtn");
+    const backHomeBtn = document.getElementById("backHomeBtn");
+
+    // Hiển thị icon Thầy Giáo Ba ở màn hình bắt đầu
+    teaserMemeSvg.innerHTML = buildThayBaSvg("sunglasses");
+
+    // ================== HÀM CHUYỂN MÀN HÌNH & RESET ==================
+    function showScreen(screenEl) {
+      startScreen.classList.add("hidden");
+      playScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      screenEl.classList.remove("hidden");
+    }
+
+    function resetGameState() {
+      gameState.currentIndex = 0;
+      gameState.score = 0;
+      gameState.answeredCount = 0;
+      gameState.selectedOption = null;
+      gameState.isAnswered = false;
+    }
+
+    function updateProgressUI() {
+      const total = QUESTIONS.length;
+      const percent = Math.round((gameState.answeredCount / total) * 100);
+      progressFill.style.width = `${percent}%`;
+      progressBar.setAttribute("aria-valuenow", String(percent));
+      progressPercentText.textContent = `${percent}% (${gameState.answeredCount}/${total} câu)`;
+      liveScore.innerHTML = `<span>🔥</span><span>Điểm: ${gameState.score}</span>`;
+    }
+
+    function renderQuestion() {
+      const total = QUESTIONS.length;
+      const q = QUESTIONS[gameState.currentIndex];
+
+      gameState.selectedOption = null;
+      gameState.isAnswered = false;
+
+      questionCounter.innerHTML = `<span>📌</span><span>Câu ${gameState.currentIndex + 1} / ${total}</span>`;
+      questionText.textContent = q.question;
+      updateProgressUI();
+
+      // Dựng 4 đáp án A, B, C, D
+      optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", "false");
+        btn.dataset.index = String(idx);
+        btn.innerHTML = `
+          <span class="option-letter">${LETTERS[idx]}</span>
+          <span class="option-label">${optText}</span>
+          <span class="option-status"></span>
+        `;
+        btn.addEventListener("click", () => handleSelectOption(idx));
+        optionsList.appendChild(btn);
+      });
+
+      // Reset trạng thái phản hồi & nút bấm
+      feedbackBox.className = "feedback-box hidden";
+      feedbackHeader.textContent = "";
+      feedbackDetail.textContent = "";
+      memeContainer.innerHTML = "";
+
+      selectHint.textContent = "Hãy chọn 1 đáp án trước khi nhấn XÁC NHẬN.";
+      confirmBtn.disabled = true;
+      confirmBtn.classList.remove("hidden");
+      nextBtn.classList.add("hidden");
+    }
+
+    function handleSelectOption(idx) {
+      // Khóa lựa chọn nếu đã xác nhận
+      if (gameState.isAnswered) return;
+
+      playSelectSound();
+      gameState.selectedOption = idx;
+      selectHint.textContent = "";
+
+      const optionButtons = optionsList.querySelectorAll(".option-btn");
+      optionButtons.forEach((btn, i) => {
+        const isSelected = i === idx;
+        btn.classList.toggle("selected", isSelected);
+        btn.setAttribute("aria-checked", isSelected ? "true" : "false");
+      });
+
+      confirmBtn.disabled = false;
+    }
+
+    function handleConfirm() {
+      // Không cho xác nhận nếu chưa chọn đáp án hoặc đã xác nhận rồi (tránh cộng điểm nhiều lần)
+      if (gameState.selectedOption === null || gameState.isAnswered) return;
+
+      gameState.isAnswered = true;
+      gameState.answeredCount += 1;
+
+      const q = QUESTIONS[gameState.currentIndex];
+      const isCorrect = gameState.selectedOption === q.correct;
+
+      // Cộng điểm: đúng +1, sai +0
+      if (isCorrect) {
+        gameState.score += 1;
+        playCorrectSound();
+      } else {
+        playWrongMemeSound();
+      }
+
+      // Cập nhật thanh tiến trình & điểm số
+      updateProgressUI();
+
+      // Khóa toàn bộ lựa chọn và đánh dấu đáp án đúng/sai
+      const optionButtons = optionsList.querySelectorAll(".option-btn");
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("selected");
+        const statusSpan = btn.querySelector(".option-status");
+
+        if (idx === q.correct) {
+          btn.classList.add("correct-answer");
+          statusSpan.textContent = "✅";
+        } else if (idx === gameState.selectedOption && !isCorrect) {
+          btn.classList.add("wrong-answer");
+          statusSpan.textContent = "❌";
+        }
+      });
+
+      // Hiển thị thông báo đúng/sai + đáp án đúng + giải thích
+      feedbackBox.classList.remove("hidden", "correct", "wrong");
+
+      if (isCorrect) {
+        feedbackBox.classList.add("correct");
+        feedbackHeader.innerHTML = "🎉 CHÍNH XÁC! (+1 điểm)";
+        feedbackDetail.innerHTML = `
+          <p><strong>Đáp án đúng:</strong> ${LETTERS[q.correct]}. ${q.options[q.correct]}</p>
+          <p style="margin-top: 6px;"><strong>💡 Giải thích:</strong> ${q.explanation}</p>
+        `;
+        memeContainer.innerHTML = "";
+      } else {
+        feedbackBox.classList.add("wrong");
+        feedbackHeader.innerHTML = "😂 CHƯA ĐÚNG RỒI! (+0 điểm)";
+        feedbackDetail.innerHTML = `
+          <p><strong>Đáp án đúng là:</strong> ${LETTERS[q.correct]}. ${q.options[q.correct]}</p>
+          <p style="margin-top: 6px;"><strong>💡 Giải thích:</strong> ${q.explanation}</p>
+        `;
+
+        // Hiển thị meme Thầy Giáo Ba cười khi làm sai
+        const meme = THAY_BA_MEMES[(gameState.currentIndex + Math.floor(Math.random() * THAY_BA_MEMES.length)) % THAY_BA_MEMES.length];
+        memeContainer.innerHTML = `
+          <div class="meme-thay-ba-card">
+            <div class="meme-thay-ba-inner">
+              <div class="meme-avatar-wrap">
+                ${buildThayBaSvg(meme.variant)}
+              </div>
+              <div class="meme-caption-wrap">
+                <span class="meme-tag">🔥 MEME THẦY GIÁO BA CƯỜI</span>
+                <div class="meme-quote">“${meme.quote}”</div>
+                <div class="meme-sub">${meme.sub}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Ẩn nút XÁC NHẬN, hiện nút TIẾP THEO
+      confirmBtn.disabled = true;
+      confirmBtn.classList.add("hidden");
+      nextBtn.classList.remove("hidden");
+      nextBtn.textContent = gameState.currentIndex === QUESTIONS.length - 1
+        ? "👉 TIẾP THEO (XEM KẾT QUẢ)"
+        : "👉 TIẾP THEO";
+    }
+
+    function handleNext() {
+      if (!gameState.isAnswered) return;
+
+      gameState.currentIndex += 1;
+
+      if (gameState.currentIndex < QUESTIONS.length) {
+        renderQuestion();
+      } else {
+        renderResultScreen();
+      }
+    }
+
+    function renderResultScreen() {
+      const total = QUESTIONS.length;
+      const correct = gameState.score;
+      const wrong = total - correct;
+
+      finalScoreBig.textContent = `${correct} / ${total}`;
+      statCorrect.textContent = String(correct);
+      statWrong.textContent = String(wrong);
+      statTotal.textContent = `${correct}/${total}`;
+
+      resultRankBadge.className = "result-rank-badge";
+
+      if (correct >= 8) {
+        resultRankBadge.textContent = "🏆 TỐT";
+        resultRankBadge.classList.add("rank-good");
+        resultRankDesc.textContent = "Xuất sắc! Bạn hiểu rất rõ cách dùng AI thông minh và có trách nhiệm trong học tập.";
+        resultMemeBox.innerHTML = `
+          <div class="meme-thay-ba-card" style="animation: none;">
+            <div class="meme-thay-ba-inner">
+              <div class="meme-avatar-wrap" style="animation: none;">
+                ${buildHappyResultSvg(true)}
+              </div>
+              <div class="meme-caption-wrap">
+                <span class="meme-tag">🎓 THẦY GIÁO BA TẶNG 10 ĐIỂM Ý THỨC</span>
+                <div class="meme-quote">“Quá đỉnh luôn học trò ơi! Không cần thầy phải cười nữa rồi!”</div>
+                <div class="meme-sub">Tiếp tục phát huy tinh thần liêm chính học thuật nhé! 🔥</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (correct >= 5) {
+        resultRankBadge.textContent = "👍 ĐẠT";
+        resultRankBadge.classList.add("rank-pass");
+        resultRankDesc.textContent = "Khá tốt! Bạn đã nắm được các nguyên tắc cơ bản, hãy ôn thêm vài điểm nhỏ để đạt điểm tối đa nhé.";
+        resultMemeBox.innerHTML = `
+          <div class="meme-thay-ba-card" style="animation: none;">
+            <div class="meme-thay-ba-inner">
+              <div class="meme-avatar-wrap" style="animation: none;">
+                ${buildHappyResultSvg(false)}
+              </div>
+              <div class="meme-caption-wrap">
+                <span class="meme-tag">😎 THẦY GIÁO BA GẬT GÙ DUYỆT</span>
+                <div class="meme-quote">“Ổn áp rồi đó! Nhưng chơi lại làm cú 10/10 cho thầy nể coi nào!”</div>
+                <div class="meme-sub">Bạn đã vượt qua thử thách ở mức ĐẠT! 🚀</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        resultRankBadge.textContent = "📚 CẦN ÔN TẬP";
+        resultRankBadge.classList.add("rank-review");
+        resultRankDesc.textContent = "Đừng nản nhé! Hãy xem lại các kiến thức về kiểm chứng thông tin, bảo mật dữ liệu và viết prompt rồi thử lại.";
+        resultMemeBox.innerHTML = `
+          <div class="meme-thay-ba-card">
+            <div class="meme-thay-ba-inner">
+              <div class="meme-avatar-wrap">
+                ${buildThayBaSvg("tears")}
+              </div>
+              <div class="meme-caption-wrap">
+                <span class="meme-tag">😂 THẦY GIÁO BA CƯỜI TỚI SÁNG</span>
+                <div class="meme-quote">“Ối giồi ôi! Điểm này là thầy Ba cười không kịp thở luôn á!”</div>
+                <div class="meme-sub">Bấm CHƠI LẠI để phục thù ngay nào em ơi! 🔥</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      showScreen(resultScreen);
+    }
+
+    // ================== GẮN SỰ KIỆN ==================
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? "🔊 Âm thanh: BẬT" : "🔇 Âm thanh: TẮT";
+    });
+
+    startBtn.addEventListener("click", () => {
+      resetGameState();
+      showScreen(playScreen);
+      renderQuestion();
+    });
+
+    confirmBtn.addEventListener("click", handleConfirm);
+    nextBtn.addEventListener("click", handleNext);
+
+    restartBtn.addEventListener("click", () => {
+      // Đặt điểm và tiến độ về 0 trước khi bắt đầu lại
+      resetGameState();
+      updateProgressUI();
+      showScreen(playScreen);
+      renderQuestion();
+    });
+
+    backHomeBtn.addEventListener("click", () => {
+      resetGameState();
+      updateProgressUI();
+      showScreen(startScreen);
+    });
+  </script>
+</body>
+</html>
